@@ -35,6 +35,7 @@ function minePage() {
     <section class="card setting"><h2>外观</h2>
     ${action('theme', svg('palette') + '主题与背景 <small>' + skins[getLook().theme].name + (getLook().photo ? ' · 自定义' : '') + '</small>' + svg('right'))}</section>
     <section class="card setting"><h2>日常账本</h2>
+    ${inbox ? action('automatic', svg('auto') + '自动记账 <small>' + autoLabel() + '</small>' + svg('right')) : ''}
     ${action('period', svg('calendar') + '账期设置 <small>每月 ' + state.startDay + ' 日开始</small>' + svg('right'))}
     ${action('budget', svg('wallet') + '本期预算 <small>' + (bookData().budget ? yuan(bookData().budget) : '设置') + '</small>' + svg('right'))}
     ${action('sound', svg('audio') + '存入、打印与庆祝音效 <small>' + (soundEnabled ? '开启' : '关闭') + '</small>' + svg('right'))}

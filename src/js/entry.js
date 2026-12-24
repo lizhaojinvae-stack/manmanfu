@@ -218,6 +218,7 @@ function saveDraft(again) {
     if (type === 'deposit') depositSounds([{ index: splitNotes(amount).findIndex(Boolean), delay: 0 }]);
   } else {
     savedId = d.id || id();
+      if (d.autoSource) extras.autoSource = d.autoSource;
     if (
       d.savedGlyph &&
       d.category === state.records.find((row) => row.id === d.id)?.category &&

@@ -9,6 +9,16 @@ function dispatch(button) {
       return openThemes();
     case 'files':
       return openFiles();
+    case 'automatic':
+      return openAutomatic();
+    case 'auto-retry':
+      return syncPayments();
+    case 'auto-dismiss':
+      inbox.dismissOverflow();
+      return syncPayments();
+    case 'auto-reconnect':
+      inbox.reconnect();
+      return syncPayments();
     case 'backup':
       return downloadFile(JSON.stringify(state), '慢慢富-' + dateKey() + '.json', 'application/json');
     case 'undo-ledger':

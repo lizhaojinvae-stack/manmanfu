@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.zanqian.shouzhang.test">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+    <application android:label="慢慢富测试"/>
+    <instrumentation android:name="cn.zanqian.shouzhang.PaymentFixtures" android:targetPackage="cn.zanqian.shouzhang"/>
+</manifest>

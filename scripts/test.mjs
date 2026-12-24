@@ -3,7 +3,7 @@ import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 mkdirSync('test-results', { recursive: true });
-for (const name of ['wallets', 'receipts', 'count', 'gestures', 'sound', 'gestures-cpu']) {
+for (const name of ['automatic', 'wallets', 'receipts', 'count', 'gestures', 'sound', 'gestures-cpu']) {
   console.log('\n▶ ' + name);
   const file = name.replace('-cpu', '');
   const test = spawnSync(process.execPath, ['tests/' + file + '.cjs'], {

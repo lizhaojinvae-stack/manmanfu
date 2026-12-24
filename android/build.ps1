@@ -39,7 +39,8 @@ $Page = (Get-Content "$Root/dist/index.html" -Raw -Encoding utf8).Replace('å½“å‰
 [IO.File]::WriteAllText("$Out/assets/index.html", $Page, [Text.UTF8Encoding]::new($false))
 & $Aapt compile --dir "$PSScriptRoot/res" -o "$Out/res.zip"
 & $Aapt link -o "$Out/raw.apk" -I $AndroidJar --manifest "$PSScriptRoot/AndroidManifest.xml" -A "$Out/assets" "$Out/res.zip"
-javac --release 8 -encoding UTF-8 -g:none -classpath $AndroidJar -d "$Out/classes" "$PSScriptRoot/JournalActivity.java"
+$Sources = (Get-ChildItem -LiteralPath $PSScriptRoot -File -Filter '*.java').FullName
+javac --release 8 -encoding UTF-8 -g:none -classpath $AndroidJar -d "$Out/classes" @Sources
 jar cf "$Out/journal.jar" -C "$Out/classes" .
 java -cp $D8 com.android.tools.r8.D8 --release --min-api 26 --lib $AndroidJar --output "$Out/dex" "$Out/journal.jar"
 jar uf "$Out/raw.apk" -C "$Out/dex" classes.dex

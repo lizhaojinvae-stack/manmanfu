@@ -10,6 +10,9 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.provider.Settings;
+import android.service.notification.NotificationListenerService;
+import java.lang.ref.WeakReference;
 import android.util.Base64;
 import android.view.WindowInsets;
 import android.view.View;
@@ -27,6 +30,47 @@ public final class JournalActivity extends Activity {
     private ValueCallback<Uri[]> chooser;
     private String payload;
     private WebView web;
+    private static volatile WeakReference<JournalActivity> visible = new WeakReference<>(null);
+
+    static void refreshPayments() {
+        JournalActivity a = visible.get();
+        if (a == null) return;
+        a.runOnUiThread(() -> {
+            if (visible.get()==a && !a.isDestroyed() && HOME.equals(a.web.getUrl()))
+                a.web.evaluateJavascript("window.syncPayments && window.syncPayments()",null);
+        });
+    }
+
+    private final class PaymentBridge {
+        @JavascriptInterface public String snapshot() { return PaymentInbox.snapshot(JournalActivity.this); }
+        @JavascriptInterface public boolean configure(boolean on, int sources) {
+            return PaymentInbox.configure(JournalActivity.this,on,sources);
+        }
+        @JavascriptInterface public boolean acknowledge(String id) {
+            return PaymentInbox.acknowledge(JournalActivity.this,id);
+        }
+        @JavascriptInterface public void dismissOverflow() { PaymentInbox.dismissOverflow(JournalActivity.this); }
+        @JavascriptInterface public void settings() {
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed() || !HOME.equals(web.getUrl())) return;
+                if (Build.VERSION.SDK_INT >= 30) {
+                    Intent specific = new Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS)
+                        .putExtra(Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME,
+                            PaymentInbox.listener(JournalActivity.this).flattenToString());
+                    try { startActivity(specific); return; }
+                    catch (ActivityNotFoundException | SecurityException ignored) {}
+                }
+                try { startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)); }
+                catch (ActivityNotFoundException | SecurityException e) {
+                    message("请在系统设置中搜索通知使用权");
+                }
+            });
+        }
+        @JavascriptInterface public void reconnect() {
+            if (PaymentInbox.granted(JournalActivity.this))
+                NotificationListenerService.requestRebind(PaymentInbox.listener(JournalActivity.this));
+        }
+    }
 
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -84,6 +128,7 @@ public final class JournalActivity extends Activity {
         });
         web.addJavascriptInterface(new FileExport(),"PocketFiles");
         web.addJavascriptInterface(new CountDisplay(),"CountDisplay");
+        web.addJavascriptInterface(new PaymentBridge(),"PaymentInbox");
         root.addView(web,new FrameLayout.LayoutParams(-1,-1));
         setContentView(root);
         web.loadUrl(HOME);
@@ -179,11 +224,18 @@ public final class JournalActivity extends Activity {
             if(!"true".equals(result))moveTaskToBack(true);
         });
     }
-    @Override protected void onResume(){ super.onResume(); if(web!=null)web.onResume(); }
-    @Override protected void onPause(){ if(web!=null)web.onPause(); super.onPause(); }
+    @Override protected void onResume(){
+        super.onResume();
+        if(web!=null){web.onResume();visible=new WeakReference<>(this);refreshPayments();}
+    }
+    @Override protected void onPause(){
+        if(visible.get()==this)visible.clear();
+        if(web!=null)web.onPause();
+        super.onPause();
+    }
     @Override protected void onDestroy(){
         if(chooser!=null)chooser.onReceiveValue(null);
-        if(web!=null){web.removeJavascriptInterface("CountDisplay");web.removeJavascriptInterface("PocketFiles");web.destroy();}
+        if(web!=null){web.removeJavascriptInterface("PaymentInbox");web.removeJavascriptInterface("CountDisplay");web.removeJavascriptInterface("PocketFiles");web.destroy();}
         super.onDestroy();
     }
 }

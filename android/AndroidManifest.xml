@@ -1,6 +1,12 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.zanqian.shouzhang" android:versionCode="8" android:versionName="1.3.1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.zanqian.shouzhang" android:versionCode="9" android:versionName="1.4.0">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
     <application android:label="慢慢富" android:icon="@mipmap/icon" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@style/WalletTheme" android:hardwareAccelerated="true" android:supportsRtl="true">
+        <service android:name=".PaymentListener" android:label="慢慢富 · 自动记账" android:exported="false"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService"/>
+            </intent-filter>
+        </service>
         <activity android:name=".JournalActivity" android:exported="true" android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|uiMode|density" android:windowSoftInputMode="adjustResize" android:enableOnBackInvokedCallback="false">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

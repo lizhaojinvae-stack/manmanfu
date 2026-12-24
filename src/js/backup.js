@@ -69,6 +69,7 @@ function validateBackup(data) {
       row.tags === undefined || (Array.isArray(row.tags) && row.tags.every((tag) => typeof tag === 'string'))
     );
     validate([row.note, row.category, row.method, row.sub].every(textField));
+    validate(row.autoSource === undefined || ['微信', '支付宝'].includes(row.autoSource));
     validate(!row.image || /^data:image\/(jpeg|png|webp);base64,[a-zA-Z0-9+/=]+$/.test(row.image));
   }
   validate(

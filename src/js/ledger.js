@@ -130,7 +130,7 @@ function detailRow(row) {
   return `<article class="bill ${highlight === row.id ? 'new-row' : ''}">
     <button type="button" class="bill-open" data-ledger="detail" data-id="${escape(row.id)}">
     ${tile(icon, saving ? 'jar' : row.type, row.savedGlyph || rowGlyph(row.type, row.category, row.sub))}
-    <span class="bill-copy"><strong>${escape(title)}${row.note ? '<span> · ' + escape(row.note) + '</span>' : ''}</strong><small>${escape(more)}${row.image ? ' · 附图' : ''}</small>
+    <span class="bill-copy"><strong>${escape(title)}${row.note ? '<span> · ' + escape(row.note) + '</span>' : ''}</strong><small>${row.autoSource ? '<em class="auto-mark">自动</em>' : ''}${escape(more)}${row.image ? ' · 附图' : ''}</small>
     <b class="${rowClass(row)}">${signed(row)}</b></span>
     ${cashStrip(row)}</button>
     ${manage ? '<div class="bill-actions">' + recordActions(row) + '</div>' : ''}</article>`;
@@ -152,6 +152,7 @@ function viewRecord(row) {
     escape(rowTitle(row)),
     `<div class="preview">${row.date}　${escape(recordTime(row))} · ${escape(rowMethod(row))}</div>
   <h2 class="${rowClass(row)}">${signed(row)}</h2><div>${breakdown.join('　')}</div>
+  ${row.autoSource ? '<p class="auto-origin">' + svg('auto') + ' 来自' + escape(row.autoSource) + '付款通知 · 自动记账</p>' : ''}
   ${row.note ? '<p>' + escape(row.note) + '</p>' : ''}
   ${row.tags?.length ? '<small>' + row.tags.map((t) => '#' + escape(t)).join('　') + '</small>' : ''}
   ${row.image ? '<img class="attachment" src="' + row.image + '" alt="账单截图">' : ''}

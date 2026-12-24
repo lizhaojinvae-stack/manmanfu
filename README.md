@@ -2,12 +2,13 @@
 
 <p align="center">
   <strong>慢慢富 · 离线攒钱与记账</strong><br>
-  <code>v1.3.1</code>　<code>Android 8.0+</code>　<code>Web</code>　<code>本地存储</code>
+  <code>v1.4.0</code>　<code>Android 8.0+</code>　<code>Web</code>　<code>本地存储</code>
 </p>
 
 <p align="center">
   <a href="https://github.com/lizhaojinvae-stack/manmanfu/releases/latest"><strong>↓ 下载 Android APK</strong></a>　·　
   <a href="docs/media/walkthrough.mp4"><strong>▶ 32 秒有声演示</strong></a>　·　
+  <a href="#自动记账">自动记账</a>　·　
   <a href="#周末约会">实操案例</a>　·　
   <a href="#六种主题">主题预览</a>　·　
   <a href="#快速开始">快速开始</a>　·　
@@ -15,6 +16,8 @@
 </p>
 
 把一张百元纸币放进「周末约会」，再投一枚五角硬币。想知道手里还有多少钱？打开钱包，一张张往左拨。数快了，往回翻一张就行。
+
+> **Android v1.4.0 新功能**　[开启自动记账](#自动记账)，让慢慢富从微信支付、支付宝的付款成功通知中记录支出。
 
 ## 先看三个动作
 
@@ -26,7 +29,7 @@
 
 <p align="center"><strong>存入纸币和硬币　 · 　来回翻钞　 · 　选单打印</strong></p>
 
-[下载有声版 MP4 · 2.4 MB](https://github.com/lizhaojinvae-stack/manmanfu/raw/refs/heads/main/docs/media/walkthrough.mp4)，听一听纸币落下、硬币入罐和指尖翻钞的声音。截图与录屏来自移动尺寸的 Web 版，使用示例账本。
+[下载有声版 MP4 · 2.4 MB](https://github.com/lizhaojinvae-stack/manmanfu/raw/refs/heads/main/docs/media/walkthrough.mp4)，听一听纸币落下、硬币入罐和指尖翻钞的声音。这段演示使用移动尺寸的 Web 版和示例账本。
 
 | 视频进度 | 操作 | 结果 |
 | :-- | :-- | :-- |
@@ -34,6 +37,54 @@
 | `00:07` | 横放、竖放，来回清点 | 6 张纸币和 1 枚硬币，合计 ¥128.50 |
 | `00:18` | 记下两人的下午茶 | 花掉 ¥28.50，小荷包还剩 ¥100 |
 | `00:25` | 从当天的账单中挑出三笔 | 地铁、画展和午餐，合计 ¥158.50 |
+
+## 自动记账
+
+在巷口买了 ¥28.50 的咖啡。微信支付发来一条带有金额和商户名的付款成功通知，慢慢富就能把它记到「吃喝」。稍后打开账本，还能看到同一天的地铁票和便利店消费。
+
+### 在 Android 上开启
+
+1. 打开 **我的 → 自动记账**。第一次使用时，先确认当前账本是否仍含示例记录。
+2. 点 **系统通知使用权 → 去授权**。阅读系统提示，允许慢慢富访问通知。无需开发者模式、无障碍权限或 USB 调试。
+3. 返回慢慢富，选择微信支付、支付宝或两者，打开 **自动记录支出**。看到「正在自动记账」就可以了。
+
+<p align="center">
+  <img src="docs/media/auto-auth.png" width="32%" alt="首次使用时，从自动记账页面前往系统授权">
+  <img src="docs/media/auto-enabled.png" width="32%" alt="开启自动记录支出，选择微信支付和支付宝">
+  <img src="docs/media/auto-records.png" width="32%" alt="最近自动记录里显示咖啡、地铁与便利店消费">
+</p>
+
+### 核对一笔自动记录
+
+从「最近自动记录」或「记账 → 明细」点开带 **自动** 标记的支出，就能核对金额、时间和来源。分类不对可以编辑，多记了可以删除。自动支出会计入账期统计和预算，**不会扣减自由余额、目标或小荷包**。
+
+<p align="center">
+  <img src="docs/media/auto-list.png" width="42%" alt="三笔自动支出合计 47.10 元，分别来自微信和支付宝">
+  <img src="docs/media/auto-detail.png" width="42%" alt="咖啡支出详情显示通知来源，支持编辑、删除和打印">
+</p>
+
+本节截图来自 Android 15 模拟器，使用示例账本和模拟通知。10 条测试通知生成了 3 笔支出，¥28.50 + ¥3 + ¥15.60 = **¥47.10**。测试包含重复推送、付款失败、退款、通知汇总和其他应用的消息。实际识别效果取决于手机收到的通知。
+
+<details>
+<summary><strong>哪些情况可能漏记或重复？</strong></summary>
+
+- 只处理开启后收到的、能识别出人民币金额和付款状态的通知。付款应用没有发送系统通知、隐藏通知内容、仅显示应用内消息或更改通知格式，都可能导致漏记。历史订单需要手动补记。
+- 系统限制后台运行或通知使用权被撤销时，先检查「我的 → 自动记账」里的连接状态。已识别的记录会在下次打开应用时写入账本。
+- 退款、转账、收款和失败通知会被过滤。发生退款时请手动调整原记录。没有明确商户或分类线索时，支出归入「其他」。
+- 重复通知会按订单标识或短时间内的通知标识、商户和金额去重。短时间在同一商户连续支付相同金额，或先手记又收到通知时，建议核对笔数。
+
+</details>
+
+<details>
+<summary><strong>通知权限、数据保存和关闭方式</strong></summary>
+
+自动记账默认关闭，仅 Android 版提供。系统授予的[通知使用权](https://developer.android.com/reference/android/service/notification/NotificationListenerService)覆盖范围较广。慢慢富在读取通知正文前先筛选已选应用，在设备上解析，不保存整条通知，也不向服务器上传通知。
+
+本机暂存待入账的金额、商户、来源、通知时间和记录标识，另保留有限的去重摘要。导出账本时，已写入的自动记录会随其他收支一起导出。换机后需重新授权。
+
+暂停时关闭「自动记录支出」。要撤销系统权限，点「系统通知使用权」进入系统设置关闭。已有账单会保留。
+
+</details>
 
 ## 周末约会
 
@@ -103,7 +154,7 @@ node scripts/build.mjs
 > [!IMPORTANT]
 > **账本保存在当前设备上。** 复制 HTML 只会带走应用。更换设备、移动文件路径或清理浏览器数据前，请到「我的 → 导入导出」备份。导入会替换当前账本。
 
-Web 和 Android 共用同一套界面与账本逻辑。当前版本尚未接入支付通知自动记账。
+Web 和 Android 共用一套账本逻辑。要使用支付通知自动记账，请[下载 Android 安装包](https://github.com/lizhaojinvae-stack/manmanfu/releases/latest)。
 
 ## 开发指南
 
@@ -115,7 +166,7 @@ Web 和 Android 共用同一套界面与账本逻辑。当前版本尚未接入�
 pwsh -File ./android/build.ps1
 ```
 
-默认输出 `dist/manmanfu-v1.3.1-unsigned.apk`。未签名的 APK 不能直接安装。SDK 非标准布局可以通过 `-BuildTools` 和 `-AndroidJar` 分别指定构建工具目录和 android.jar。
+默认输出 `dist/manmanfu-v1.4.0-unsigned.apk`。未签名的 APK 不能直接安装。SDK 非标准布局可以通过 `-BuildTools` 和 `-AndroidJar` 分别指定构建工具目录和 android.jar。
 
 需要签名时，在本机安全地设置 `JOURNAL_KEYSTORE`（密钥库的绝对路径）和 `JOURNAL_SIGN_KEY`（密钥库口令），再次执行脚本。默认别名为 `journal`，也可以传入 `-KeyAlias`。脚本使用相同的密钥库和密钥口令，先对齐、再签名和校验。签名文件仅在本地使用。
 
@@ -133,6 +184,15 @@ npm test
 
 测试覆盖钱包转账、取出和撤销、收支修改、小票跨页选择、混合面额、双向手势、音效偏好和禁用 WebGL 时的绘制。`npm run format` 格式化 JavaScript、CSS 和测试脚本。
 
+自动记账的界面测试使用模拟的 Android 接口，覆盖授权、来源选择、重复投递、存储失败重试和账单删改。用 JDK 单独运行通知解析用例，无需接入真实支付账户。
+
+```sh
+javac -encoding UTF-8 -d build/fixtures android/PaymentParser.java tests/PaymentParserTest.java
+java -cp build/fixtures cn.zanqian.shouzhang.PaymentParserTest
+```
+
+Android 端的[模拟通知用例](tests/android/PaymentFixtures.java)在隔离的测试设备中向处理函数传入通知对象，用于核对来源过滤和去重。它不会随正式 APK 打包。
+
 ### 代码导航
 
 | 目录或文件 | 职责 |
@@ -140,6 +200,8 @@ npm test
 | `src/js/state.js`、`funds.js`、`transactions.js` | 初始化、钱包余额、以分为单位的金额运算和流水 |
 | `src/js/wallets.js`、`savings.js`、`cash-tray.js` | 目标与小荷包、存取操作和现金台面 |
 | `src/js/entry.js`、`ledger.js`、`receipts.js` | 记一笔、明细与小票 |
+| `src/js/automatic.js`、`src/styles/automatic.css` | 自动记账设置、商户分类、入账与重试 |
+| `android/PaymentListener.java`、`PaymentParser.java`、`PaymentInbox.java` | 通知来源筛选、金额识别、去重和本机待入账队列 |
 | `src/js/count/` | 数钱手势、纸币曲面、WebGL 和 Canvas 渲染 |
 | `src/styles/`、`src/assets/` | 样式、图标、面额图片和 WAV 音效 |
 | `src/order.json` | 共享作用域中的脚本顺序和样式叠加顺序 |
