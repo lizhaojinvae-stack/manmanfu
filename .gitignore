@@ -28,6 +28,7 @@ key.properties
 *备份*.json
 # Local captures / IDE
 *.mp4
+!/docs/media/walkthrough.mp4
 *.m4s
 *.zip
 .DS_Store
