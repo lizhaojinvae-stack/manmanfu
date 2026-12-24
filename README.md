@@ -6,6 +6,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/lizhaojinvae-stack/manmanfu/releases/latest"><strong>↓ 下载 Android APK</strong></a>　·　
   <a href="docs/media/walkthrough.mp4"><strong>▶ 32 秒有声演示</strong></a>　·　
   <a href="#周末约会">实操案例</a>　·　
   <a href="#六种主题">主题预览</a>　·　
