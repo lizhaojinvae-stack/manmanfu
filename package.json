@@ -1,0 +1,16 @@
+{
+  "name": "manmanfu",
+  "version": "1.3.1",
+  "private": true,
+  "description": "慢慢富 · 离线攒钱和个人记账",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node scripts/test.mjs",
+    "format": "prettier --write src/js src/styles scripts/*.mjs tests/*.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "prettier": "3.6.2"
+  }
+}

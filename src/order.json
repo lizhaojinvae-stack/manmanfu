@@ -1,0 +1,35 @@
+{
+  "styles": [
+    "app",
+    "themes",
+    "forms",
+    "navigation",
+    "receipt",
+    "icons",
+    "celebration",
+    "wallets"
+  ],
+  "scripts": [
+    "state",
+    "funds",
+    "transactions",
+    "sound",
+    "cash-tray",
+    "themes",
+    "wallets",
+    "savings",
+    "categories",
+    "navigation",
+    "backup",
+    "ledger",
+    "receipts",
+    "dialogs",
+    "payments",
+    "entry",
+    "celebration",
+    "events",
+    "count/paper",
+    "count/counter",
+    "start"
+  ]
+}

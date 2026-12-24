@@ -1,0 +1,93 @@
+{
+  "SOUNDS": {
+    "paper": [
+      "audio/paper-01.wav",
+      "audio/paper-02.wav",
+      "audio/paper-03.wav"
+    ],
+    "coin": [
+      "audio/coin-01.wav"
+    ],
+    "victory": [
+      "audio/victory-01.wav"
+    ]
+  },
+  "ORIGINAL": [
+    "audio/original-01.wav",
+    "audio/original-02.wav",
+    "audio/original-03.wav",
+    "audio/original-04.wav"
+  ],
+  "RECORDINGS": {
+    "names": [
+      "轻擦纸面",
+      "干净短拨",
+      "清脆弹响",
+      "厚实落纸",
+      "沙沙尾音",
+      "自然混合"
+    ],
+    "groups": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        3,
+        4,
+        5
+      ],
+      [
+        6,
+        7,
+        8
+      ],
+      [
+        9,
+        10,
+        11
+      ],
+      [
+        12,
+        13,
+        14
+      ],
+      [
+        4,
+        0,
+        8,
+        10,
+        2,
+        13,
+        3,
+        7,
+        12,
+        1,
+        5,
+        14,
+        9,
+        6,
+        11
+      ]
+    ],
+    "rate": 32000,
+    "samples": [
+      "audio/flick-01.wav",
+      "audio/flick-02.wav",
+      "audio/flick-03.wav",
+      "audio/flick-04.wav",
+      "audio/flick-05.wav",
+      "audio/flick-06.wav",
+      "audio/flick-07.wav",
+      "audio/flick-08.wav",
+      "audio/flick-09.wav",
+      "audio/flick-10.wav",
+      "audio/flick-11.wav",
+      "audio/flick-12.wav",
+      "audio/flick-13.wav",
+      "audio/flick-14.wav",
+      "audio/flick-15.wav"
+    ]
+  }
+}

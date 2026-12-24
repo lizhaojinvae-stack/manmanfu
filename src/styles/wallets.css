@@ -1,0 +1,766 @@
+.hero .fund-stats {
+  display: grid;
+  max-width: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin: 8px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.hero .fund-stats > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hero .fund-stats :is(small, strong) {
+  display: block;
+  font-size: 12px;
+}
+.hero .fund-stats strong {
+  font-size: 14px;
+}
+main[data-page='savings'] .hero .fund-stats {
+  gap: 4px;
+}
+main[data-page='savings'] .header h1 {
+  letter-spacing: 0;
+}
+@media (max-height: 864px) and (orientation: portrait) {
+  main[data-page='savings'] .hero .fund-stats {
+    grid-template-columns: 1fr;
+    max-width: 49%;
+    margin: 0;
+    gap: 2px;
+  }
+  main[data-page='savings'] .fund-stats > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  main[data-page='savings'] .hero .fund-stats :is(small, strong) {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  main[data-page='savings'] .notes {
+    max-width: clamp(172px, calc((100dvh - 504px - var(--top) - var(--bottom)) * 1.23), 100%);
+    min-width: 0;
+  }
+}
+.fund-cap,
+.manage-head,
+.transfer-info,
+.pouch-actions,
+.p-line,
+.fund-choose,
+.fund-options button,
+.fund-choose > div,
+.pouch-title,
+.pouch-history {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.fund-cap,
+.manage-head,
+.transfer-info,
+.p-line,
+.pouch-actions {
+  justify-content: space-between;
+}
+.fund-toggle {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  padding: 3px;
+  background: var(--chip);
+  border-radius: 13px;
+  gap: 2px;
+}
+.fund-toggle button,
+#entry .fund-toggle button {
+  flex: 1;
+  min-height: 31px;
+  padding: 5px 12px;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+  font-weight: 630;
+  border-radius: 10px;
+  transition: background-color 0.18s;
+}
+.fund-toggle button[aria-pressed='true'],
+#entry .fund-toggle button[aria-pressed='true'] {
+  background: var(--field);
+  color: var(--accent);
+  box-shadow: 0 2px 7px rgb(var(--shade) / 0.1);
+}
+.fund-cap .fund-toggle {
+  flex: auto;
+  max-width: 300px;
+}
+.fund-cap .btn {
+  flex: none;
+}
+.fund-choose {
+  width: 100%;
+  padding: 6px 2px 9px;
+  position: relative;
+  text-align: left;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.fund-choose .pictogram,
+.fund-choose > .ico,
+.pouch-title .pictogram,
+.motifs .pictogram,
+.fund-options .pictogram,
+[data-option] .pictogram {
+  width: 29px;
+  height: 29px;
+  flex: none;
+}
+.fund-choose > div,
+.fund-options button > div {
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+.fund-choose strong,
+.fund-options strong,
+.pouch-title strong,
+.print-list strong,
+.print-list small,
+#entry [data-entry='method'] span {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.fund-choose .ico {
+  flex: none;
+  color: var(--muted);
+}
+.fund-value {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.fund-value small {
+  font-size: 11px;
+}
+.fund-progress {
+  position: absolute;
+  bottom: 3px;
+  height: 3px;
+  left: 2px;
+  right: 2px;
+  background: var(--tint);
+  overflow: hidden;
+  border-radius: 9px;
+}
+.fund-progress i {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+}
+.fund-options {
+  max-height: 55dvh;
+  overflow: auto;
+}
+.fund-options button {
+  width: 100%;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  color: var(--ink);
+}
+.fund-options button[aria-pressed='true'] {
+  border-radius: 14px;
+  background: var(--tint);
+  color: var(--accent);
+  border-color: transparent;
+}
+.fund-options button[aria-pressed='false'] > .ico:last-child {
+  visibility: hidden;
+}
+.fund-options small,
+.p-line small {
+  display: block;
+  font-size: 11px;
+  margin-top: 3px;
+}
+.transfer-info {
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--tint);
+}
+.transfer-info small,
+.p-line b {
+  flex: none;
+}
+#entry .fund-bar {
+  margin: 12px 2px 0;
+  background: var(--field);
+  padding: 8px 9px 1px;
+  border-radius: 16px;
+}
+#entry .fund-toggle {
+  width: 100%;
+  max-width: none;
+}
+#entry .jar-grid {
+  padding: 15px 0 0;
+}
+#entry [data-entry='method'] {
+  min-width: 0;
+  max-width: 49%;
+}
+#entry [data-entry='method'] .ico {
+  flex: none;
+}
+.manage-head .fund-toggle button {
+  min-width: 74px;
+}
+.manage-head {
+  margin-bottom: 10px;
+}
+.swipe-tip {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 3px 2px 7px;
+  text-align: right;
+}
+.swipe-wrap {
+  position: relative;
+  isolation: isolate;
+  background: var(--field);
+}
+.swipe-delete {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #da394d;
+  color: white;
+  font-weight: 600;
+}
+.swipe-delete .ico {
+  width: 22px;
+  height: 22px;
+}
+.swipe-face {
+  position: relative;
+  touch-action: pan-y;
+  transition: transform 0.22s cubic-bezier(0.23, 0.82, 0.34, 1);
+  background: var(--field);
+  user-select: none;
+}
+.swipe-face.finger {
+  transition: none;
+}
+.swipe-wrap:not(.opened):not(:has(.finger)) .swipe-delete {
+  visibility: hidden;
+  transition: visibility 0s 0.22s;
+}
+.swipe-face img {
+  -webkit-user-drag: none;
+}
+.opened .swipe-face {
+  transform: translateX(-84px);
+}
+.swipe-wrap .goal-actions .plain {
+  min-height: 38px;
+  padding-inline: 8px;
+  white-space: nowrap;
+}
+.swipe-wrap .goal-actions [data-action='save-here'] {
+  color: var(--accent);
+  background: var(--tint);
+}
+.swipe-wrap .goal-actions [data-action='allocate'] {
+  background: none;
+  color: var(--accent);
+}
+.remove-fund {
+  padding: 12px;
+  color: #ce4150;
+  font-weight: 640;
+}
+#form .remove-confirm {
+  background: #d33951;
+  color: white;
+}
+.no-pockets {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  padding: 32px 0 20px;
+}
+.no-pockets p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 6px 0 22px;
+}
+.no-pockets h3 {
+  margin-top: 14px;
+}
+.pouch-link {
+  position: relative;
+  width: 100%;
+  display: block;
+  text-align: left;
+}
+.money-pouch {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    114deg,
+    color-mix(in srgb, var(--pack-a) 46%, white),
+    var(--pack-a) 74%,
+    var(--pack-b)
+  );
+  color: var(--pack-ink);
+  padding: 15px 17px 16px;
+  border-radius: 17px;
+  text-align: left;
+}
+.pouch-link .money-pouch {
+  border-radius: 0;
+}
+.money-pouch:not(.with-cover):before {
+  content: '';
+  position: absolute;
+  inset: -40px -105px auto auto;
+  width: 244px;
+  height: 200px;
+  border-radius: 50%;
+  border: 2px solid #fff3;
+  box-shadow:
+    0 0 0 28px #ffffff1f,
+    0 0 0 59px #fff1;
+  transform: rotate(-31deg);
+  z-index: -1;
+}
+.money-pouch.with-cover {
+  background: #353146;
+  color: white;
+  text-shadow: 0 1px 4px #10102288;
+}
+.money-pouch.with-cover > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
+}
+.money-pouch.with-cover:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #110e24a6, transparent 93%), linear-gradient(0deg, #0f0c2199, transparent 82%);
+}
+.money-pouch.with-cover .pictogram {
+  background: #ffffffe0;
+}
+.money-pouch.with-cover + .pouch-history {
+  background: #ffffffe6;
+}
+#form .dye-options[hidden],
+#form .focus-field[hidden] {
+  display: none;
+}
+.pouch-title {
+  font-size: 17px;
+  max-width: 74%;
+  gap: 6px;
+}
+.pouch-title .pictogram {
+  background: #ffffffa6;
+  border-radius: 10px;
+  padding: 3px;
+  width: 32px;
+  height: 32px;
+}
+.pouch-caption,
+.pouch-sub {
+  font-size: 12px;
+  margin-top: 13px;
+}
+.pouch-sub {
+  margin-top: 7px;
+}
+.pouch-balance {
+  display: block;
+  letter-spacing: -0.7px;
+  font-size: clamp(23px, 6.5vw, 31px);
+  overflow-wrap: anywhere;
+  max-width: 65%;
+  line-height: 1.3;
+}
+.pouch-history {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 6px 5px 10px;
+  gap: 0;
+  background: #ffffffa6;
+  border-radius: 22px;
+  color: #3e3042;
+  font-weight: 600;
+  font-size: 12px;
+}
+.purse-art {
+  position: relative;
+  width: 112px;
+  height: 101px;
+  transform: rotate(-10deg);
+  filter: drop-shadow(0 7px 5px color-mix(in srgb, var(--pack-c) 32%, transparent));
+}
+.money-pouch .purse-art {
+  position: absolute;
+  right: 4%;
+  bottom: 12%;
+  z-index: -1;
+  transform-origin: bottom right;
+  transform: rotate(-9deg) scale(0.86);
+}
+.purse-art > * {
+  position: absolute;
+}
+.purse-base {
+  inset: 36px 6px 0 4px;
+  border-radius: 12px 15px 18px 18px;
+  background: linear-gradient(146deg, var(--pack-a), var(--pack-b) 70%, var(--pack-c));
+  box-shadow:
+    inset 1px 2px 3px #fff6,
+    inset -3px -5px 3px #63302222;
+}
+.purse-base:before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed #fff9;
+  border-radius: 11px;
+}
+.purse-fold {
+  left: 4px;
+  right: 6px;
+  top: 34px;
+  height: 34px;
+  background: linear-gradient(173deg, var(--pack-a), var(--pack-b));
+  box-shadow:
+    0 5px 6px #6821042b,
+    0 2px 0 var(--pack-c),
+    inset 0 3px 3px #fff9;
+  border-radius: 12px 13px 55% 55%;
+}
+.purse-snap,
+.purse-art .token {
+  border-radius: 50%;
+  background: linear-gradient(137deg, #fffad2, #ffbe45 60%, #df731a);
+  box-shadow:
+    0 3px 1px #c4691b,
+    0 4px 5px #69200766,
+    inset 1px 2px 2px #fff7;
+}
+.purse-snap {
+  width: 15px;
+  height: 15px;
+  bottom: 28px;
+  left: 47px;
+}
+.purse-art .token {
+  top: 0;
+  left: 61px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font: bold 26px system-ui;
+  color: #dc8416;
+  transform: rotate(23deg);
+  border: 3px solid #ffdf78;
+  text-shadow: 0 1px 1px #fffdd3;
+}
+.bill-stub {
+  width: 63px;
+  height: 36px;
+  left: 13px;
+  top: 17px;
+  border-radius: 6px;
+  background: radial-gradient(circle, #469d8c 22%, transparent 24%), linear-gradient(33deg, #99e5bb, #60bea7);
+  border: 3px solid #d3ffe5;
+  transform: rotate(-14deg);
+}
+.dye-options,
+.motifs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.dye-options button {
+  justify-self: center;
+  width: 35px;
+  height: 35px;
+  background: linear-gradient(135deg, var(--pack-a), var(--pack-b));
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--pack-ink);
+}
+.dye-options button[aria-pressed='true'] {
+  outline: 2px solid var(--pack-b);
+  outline-offset: 2px;
+}
+.dye-options button[aria-pressed='false'] .ico {
+  visibility: hidden;
+}
+.motifs button {
+  display: grid;
+  place-items: center;
+  gap: 3px;
+  color: var(--ink);
+  font-size: 11px;
+  padding: 5px 1px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+.motifs button[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--accent);
+  border-color: currentColor;
+}
+.p-line {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.pouch-actions .plain {
+  flex: 1;
+  background: var(--tint);
+  border-radius: 10px;
+  color: var(--accent);
+  padding: 12px 2px;
+}
+@media (min-height: 865px) and (orientation: portrait) {
+  main[data-page='savings'] .notes {
+    max-width: clamp(240px, calc((100dvh - 631px - var(--top) - var(--bottom)) * 1.23), 100%);
+  }
+}
+@media (max-height: 625px) and (orientation: portrait) {
+  main[data-page='savings'] {
+    padding-top: calc(3px + var(--top));
+  }
+  main[data-page='savings'] .hero {
+    padding: 6px 11px;
+  }
+  main[data-page='savings'] .hero .fund-stats {
+    gap: 0;
+  }
+  main[data-page='savings'] .layout > .stack {
+    gap: 5px;
+  }
+  main[data-page='savings'] .funds-tray {
+    padding: 6px;
+  }
+  main[data-page='savings'] .header {
+    margin-bottom: 2px;
+    min-height: 34px;
+  }
+  main[data-page='savings'] .controls {
+    margin: 4px 0;
+  }
+  main[data-page='savings'] .fund-choose {
+    padding-block: 2px 6px;
+    margin-bottom: 1px;
+  }
+  main[data-page='savings'] .fund-value small {
+    display: inline;
+  }
+  main[data-page='savings'] .notes {
+    max-width: clamp(124px, calc((100dvh - 458px) * 1.23), 100%);
+  }
+  main[data-page='savings'] .canvas-hint {
+    font-size: 10px;
+  }
+}
+.period-receipt {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+}
+.filters {
+  flex-wrap: wrap;
+}
+.filters [data-action='batch-print'] {
+  flex: none;
+  background: var(--tint);
+  color: var(--accent);
+  gap: 4px;
+  padding-inline: 10px;
+}
+#dialog[data-kind='printpick'] #form {
+  gap: 4px;
+}
+#dialog[data-kind='printpick'] :is(.actions, .error) {
+  display: none;
+}
+#dialog[data-kind='printpick'] .card-head h2,
+#dialog[data-kind='receipt'] .card-head h2 {
+  white-space: nowrap;
+}
+.print-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  height: clamp(355px, calc(100dvh - 134px - var(--bottom) - var(--top)), 725px);
+}
+.choose-period,
+.turn-print,
+.print-tools,
+.print-total,
+.print-tools button,
+.choose-period button,
+.print-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.print-picker button:not(.btn) {
+  font-size: 13px;
+  color: var(--accent);
+  min-height: 33px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.print-picker button:disabled {
+  opacity: 0.4;
+}
+.print-picker .fund-toggle button[aria-pressed='false'] {
+  color: var(--muted);
+}
+.print-picker [hidden] {
+  display: none !important;
+}
+.print-picker .print-tools button {
+  font-size: 12px;
+  padding-inline: 6px;
+}
+.choose-period strong {
+  font-size: 13px;
+}
+.print-tools small {
+  margin-right: auto;
+}
+.print-tools button:first-of-type {
+  background: var(--tint);
+}
+.print-list {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background: var(--field);
+  border-radius: 15px;
+  padding: 0 10px;
+  border: 1px solid var(--rule);
+}
+.print-picker .print-list button {
+  width: 100%;
+  text-align: left;
+  padding: 11px 3px;
+  border-radius: 0;
+  gap: 10px;
+}
+.print-list button:not(:last-child) {
+  border-bottom: 1px solid var(--rule);
+}
+.print-list button span {
+  min-width: 0;
+  flex: auto;
+}
+.print-list strong {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 620;
+}
+.print-list button small {
+  font-size: 11px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+.print-list button b {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.print-list i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border: 1.5px solid var(--rule);
+  color: transparent;
+  border-radius: 50%;
+}
+.print-list button[aria-checked='true'] i {
+  color: var(--button-text);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.print-list i .ico {
+  width: 15px;
+  height: 15px;
+}
+.print-total {
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+.print-total .btn {
+  padding-inline: 23px;
+  min-height: 44px;
+}
+.print-total b {
+  color: var(--accent);
+  font-size: 18px;
+}
+.print-total small {
+  display: block;
+  font-size: 11px;
+  margin-top: 1px;
+}
+@media (max-width: 359px) {
+  .fund-toggle button,
+  #entry .fund-toggle button {
+    padding-inline: 6px;
+  }
+  .swipe-wrap .goal-actions .plain {
+    padding-inline: 5px;
+  }
+  .fund-value small {
+    display: block;
+    text-align: right;
+  }
+  .money-pouch .purse-art {
+    transform: rotate(-9deg) scale(0.66);
+  }
+  .motifs {
+    column-gap: 2px;
+  }
+  .print-picker .print-list button {
+    gap: 6px;
+  }
+  .print-picker button:not(.btn) {
+    padding-inline: 3px;
+  }
+}

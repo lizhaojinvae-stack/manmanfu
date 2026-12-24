@@ -1,0 +1,301 @@
+/* Keep every banknote, coin and count badge local to its own row. */
+main,
+.bill,
+.cash-strip {
+  isolation: isolate;
+}
+main {
+  position: relative;
+  z-index: 0;
+}
+.nav {
+  z-index: 20;
+  isolation: isolate;
+  padding-inline: 5px;
+  border-radius: 26px 26px 0 0;
+  background: var(--field);
+}
+.nav button {
+  position: relative;
+  z-index: 1;
+  justify-content: center;
+  gap: 1px;
+  min-height: 52px;
+}
+.nav .nav-add {
+  justify-content: flex-end;
+  padding-bottom: 4px;
+}
+.nav:before {
+  content: '';
+  position: absolute;
+  width: calc(20% - 5px);
+  top: 5px;
+  bottom: calc(var(--bottom) + 6px);
+  left: calc(6px + (20% - 2px) * var(--spot, 0));
+  transition: left 0.26s cubic-bezier(0.22, 0.8, 0.34, 1);
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  border-radius: 26px;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--accent) 19%, var(--field)),
+    color-mix(in srgb, var(--accent) 9%, var(--field))
+  );
+  box-shadow:
+    inset 0 1px 1px #ffffff61,
+    0 1px 4px rgb(var(--shade) / 0.08);
+  pointer-events: none;
+}
+.nav button.active .ico {
+  stroke-width: 2.1px;
+  fill: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.glassy .nav {
+  background: rgb(var(--paper-rgb) / 0.94);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+.glassy .header .btn.primary,
+#form .btn.primary {
+  color: var(--button-text);
+}
+.glassy .keypad .finish {
+  color: var(--button-text);
+}
+.glassy .btn.primary:hover {
+  background: var(--primary);
+}
+#dialog,
+.entry-scroll,
+.icon-groups,
+.managed {
+  scrollbar-width: none;
+}
+#dialog::-webkit-scrollbar,
+.entry-scroll::-webkit-scrollbar,
+.icon-groups::-webkit-scrollbar {
+  display: none;
+}
+.pictogram {
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--stroke);
+  fill: var(--fill);
+}
+.pictogram path,
+.pictogram polyline,
+.pictogram line {
+  fill: none;
+}
+.tile.custom-tile,
+.jar-symbol {
+  background: var(--fill, #dcf3e8);
+  color: var(--stroke, #1b7858);
+}
+.jar-symbol {
+  font-size: 19px;
+}
+.category .tile .pictogram {
+  width: 26px;
+  height: 26px;
+}
+.category .tile.custom-tile {
+  background: linear-gradient(145deg, #fff 10%, var(--fill)) !important;
+}
+.category[aria-pressed='true'] .tile {
+  box-shadow:
+    0 0 0 2px var(--field),
+    0 3px 7px rgb(var(--shade) / 0.1);
+}
+.quick-list .pill .pictogram {
+  width: 18px;
+  height: 18px;
+}
+#dialog[data-kind='manager'] #form {
+  gap: 9px;
+}
+.category-name,
+.icon-label,
+.icon-groups,
+.manage-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.icon-label {
+  justify-content: space-between;
+}
+#auto-icon {
+  font-size: 12px;
+  color: var(--accent);
+  min-height: 31px;
+}
+.icon-groups {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding-block: 3px;
+  margin-top: -10px;
+}
+.icon-groups button {
+  border-radius: 22px;
+  min-height: 36px;
+  padding: 5px 1px;
+  background: var(--chip);
+  font-size: 13px;
+  color: var(--muted);
+}
+.icon-groups button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--button-text);
+  font-weight: 650;
+}
+.icon-tray {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+.icon-tray button {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  background: var(--field);
+  padding: 9px 1px 6px;
+  min-height: 66px;
+  color: var(--muted);
+  font-size: 12px;
+  border-radius: 15px;
+  border: 1px solid var(--rule);
+}
+.icon-tray button[aria-pressed='true'] {
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--accent);
+  border-color: var(--accent);
+  background: var(--tint);
+}
+.manage-row {
+  gap: 5px;
+  min-height: 58px;
+  border-bottom: 1px solid var(--rule);
+}
+.manage-row strong {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.manage-row button {
+  font-size: 13px;
+  color: var(--accent);
+  padding: 5px 8px;
+  min-height: 42px;
+  flex: none;
+}
+.manage-row button.danger {
+  color: #bd344b;
+}
+.manage-row .tile {
+  flex: none;
+  width: 37px;
+  height: 37px;
+  margin-right: 5px;
+}
+.manage-row .pictogram {
+  width: 21px;
+  height: 21px;
+}
+.remove-note {
+  padding: 9px;
+  background: var(--field);
+  border-radius: 13px;
+  line-height: 1.7;
+}
+.remove-note p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+#dialog[data-kind='remove'] #form .actions .btn.primary {
+  background: #b83448;
+  color: white;
+}
+[data-theme='night'] .pictogram {
+  color: var(--fill);
+  fill: none;
+}
+[data-theme='night'] .custom-tile .pictogram {
+  color: var(--stroke);
+  fill: var(--fill);
+}
+[data-theme='night'] .category .tile.custom-tile {
+  background: var(--field) !important;
+}
+[data-theme='night'] .category .custom-tile .pictogram {
+  color: var(--fill);
+  fill: none;
+}
+[data-theme='night'] .manage-row button.danger {
+  color: #ffabb4;
+}
+@media (max-width: 350px) {
+  .icon-tray {
+    gap: 5px;
+  }
+  .icon-tray button {
+    font-size: 11px;
+  }
+  .manage-row button {
+    padding-inline: 5px;
+  }
+  .manage-row {
+    gap: 3px;
+  }
+  .category .tile .pictogram {
+    width: 23px;
+    height: 23px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav:before {
+    transition: none;
+  }
+}
+@media (max-height: 625px) {
+  #dialog[data-kind='glyph'] #form {
+    gap: 9px;
+  }
+  .icon-groups {
+    margin-top: -7px;
+  }
+  .icon-tray button {
+    padding-block: 5px;
+    min-height: 58px;
+  }
+}
+@media (max-width: 335px) {
+  .icon-groups button {
+    font-size: 12px;
+  }
+  .wall-row .media-pick,
+  .wall-row .media-clear {
+    font-size: 12px !important;
+  }
+}
+.glassy .settings .btn svg {
+  color: var(--accent);
+}
+.glassy .hero .hero-stats strong {
+  color: var(--ink);
+}
+.wallpaper main[data-page='savings'] .canvas-hint {
+  background: rgb(var(--paper-rgb) / 0.73);
+  width: max-content;
+  margin: auto;
+  padding: 3px 8px;
+  border-radius: 9px;
+}
+.glassy #entry .selected {
+  color: var(--button-text);
+}

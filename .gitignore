@@ -1,0 +1,36 @@
+# Local dependencies and generated output
+/node_modules/
+/dist/
+/build/
+/test-results/
+/playwright-report/
+*.apk
+*.aab
+*.idsig
+*.log
+.gradle/
+local.properties
+# Secrets and user data
+.env
+.env.*
+*signing*/
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.key
+signer.xml
+key.properties
+*.db
+*.sqlite*
+*backup*.json
+*备份*.json
+# Local captures / IDE
+*.mp4
+*.m4s
+*.zip
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
