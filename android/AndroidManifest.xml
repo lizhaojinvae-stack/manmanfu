@@ -1,5 +1,7 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.zanqian.shouzhang" android:versionCode="9" android:versionName="1.4.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.zanqian.shouzhang" android:versionCode="10" android:versionName="1.4.1">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+    <!-- Only requested when the user taps the optional notification self-test. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application android:label="慢慢富" android:icon="@mipmap/icon" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@style/WalletTheme" android:hardwareAccelerated="true" android:supportsRtl="true">
         <service android:name=".PaymentListener" android:label="慢慢富 · 自动记账" android:exported="false"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">

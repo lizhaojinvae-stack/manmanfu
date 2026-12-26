@@ -10,7 +10,12 @@ function dispatch(button) {
     case 'files':
       return openFiles();
     case 'automatic':
+      syncPayments();
       return openAutomatic();
+    case 'auto-check':
+      return inbox.checkNotification();
+    case 'auto-inspect':
+      return inbox.inspectActive();
     case 'auto-retry':
       return syncPayments();
     case 'auto-dismiss':

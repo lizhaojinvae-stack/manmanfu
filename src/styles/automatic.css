@@ -171,6 +171,26 @@
 .auto-panel details p {
   margin-top: 6px;
 }
+.auto-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.auto-buttons .btn {
+  min-height: 42px;
+  color: var(--accent);
+}
+.auto-diagnostics p + p {
+  margin-top: 4px;
+}
+.auto-block .auto-option small {
+  white-space: normal;
+}
+.auto-option > i,
+.auto-brand {
+  flex-shrink: 0;
+}
 .auto-mark,
 .auto-origin,
 .auto-warning {

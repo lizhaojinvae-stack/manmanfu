@@ -25,6 +25,15 @@ run(async ({ p, assert, tap, data, wait, snap }) => {
         Object.assign(config, { enabled, sources });
         return true;
       },
+      checkNotification: () => {
+        config.check = 'passed';
+        window.syncPayments();
+      },
+      inspectActive: () => {
+        config.scan = 'skipped';
+        config.wx = { at: Date.now(), reason: 'amount' };
+        window.syncPayments();
+      },
       acknowledge: (id) => {
         if (config.noAck) return false;
         const i = config.pending.findIndex((x) => x.id === id);
@@ -40,6 +49,11 @@ run(async ({ p, assert, tap, data, wait, snap }) => {
   assert.match(await p.locator('.auto-banner').innerText(), /通知使用权/);
   await tap('.auto-access');
   await tap('[data-option-auto=main]');
+  await act('auto-check');
+  assert.match(await p.locator('.auto-diagnostics').innerText(), /自检通过/);
+  await act('auto-inspect');
+  assert.match(await p.locator('[data-option-auto="1"]').innerText(), /未找到明确金额/);
+  assert.equal((await records()).length, 0);
   await tap('[data-option-auto="2"]');
   await tap('[data-option-auto="1"]');
   assert.deepEqual(await p.evaluate(() => [mock.enabled, mock.sources]), [true, 1]);

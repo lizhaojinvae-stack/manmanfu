@@ -11,7 +11,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.provider.Settings;
-import android.service.notification.NotificationListenerService;
 import java.lang.ref.WeakReference;
 import android.util.Base64;
 import android.view.WindowInsets;
@@ -50,6 +49,18 @@ public final class JournalActivity extends Activity {
             return PaymentInbox.acknowledge(JournalActivity.this,id);
         }
         @JavascriptInterface public void dismissOverflow() { PaymentInbox.dismissOverflow(JournalActivity.this); }
+        @JavascriptInterface public void checkNotification() {
+            runOnUiThread(() -> {
+                if (visible.get()==JournalActivity.this && HOME.equals(web.getUrl()))
+                    NotificationCheck.start(JournalActivity.this,true);
+            });
+        }
+        @JavascriptInterface public void inspectActive() {
+            runOnUiThread(() -> {
+                if (visible.get()==JournalActivity.this && HOME.equals(web.getUrl()))
+                    PaymentListener.inspectActive();
+            });
+        }
         @JavascriptInterface public void settings() {
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed() || !HOME.equals(web.getUrl())) return;
@@ -66,10 +77,12 @@ public final class JournalActivity extends Activity {
                 }
             });
         }
-        @JavascriptInterface public void reconnect() {
-            if (PaymentInbox.granted(JournalActivity.this))
-                NotificationListenerService.requestRebind(PaymentInbox.listener(JournalActivity.this));
-        }
+        @JavascriptInterface public void reconnect() { PaymentListener.reconnect(JournalActivity.this); }
+    }
+
+    @Override public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(code,permissions,results);
+        if (code == NotificationCheck.REQUEST) NotificationCheck.start(this,false);
     }
 
     @Override public void onCreate(Bundle saved) {
@@ -226,7 +239,12 @@ public final class JournalActivity extends Activity {
     }
     @Override protected void onResume(){
         super.onResume();
-        if(web!=null){web.onResume();visible=new WeakReference<>(this);refreshPayments();}
+        if(web!=null){
+            web.onResume();
+            visible=new WeakReference<>(this);
+            if (PaymentInbox.enabled(this)) PaymentListener.reconnect(this);
+            refreshPayments();
+        }
     }
     @Override protected void onPause(){
         if(visible.get()==this)visible.clear();

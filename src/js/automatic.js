@@ -94,6 +94,58 @@ function syncPayments() {
 }
 window.syncPayments = syncPayments;
 
+function paymentSignal(n) {
+  if (!autoStatus.enabled || !autoStatus.granted || !(autoStatus.sources & n)) return '';
+  const entry = n === 1 ? autoStatus.wx : autoStatus.ali;
+  if (!entry?.at) return entry?.seen ? '有通知，未匹配到付款凭证' : '暂未收到可识别的通知';
+  const time = new Date(entry.at);
+  const reason =
+    {
+      saved: autoError ? '等待写入账本' : '已处理付款',
+      amount: '未找到明确金额',
+      excluded: '已过滤非支出或风险提醒',
+      duplicate: '重复通知，已跳过',
+      format: '未识别到付款成功',
+      storage: '本机存储异常',
+      full: '待处理记录已满',
+    }[entry.reason] || '未识别';
+  return (
+    (dateKey(time) === dateKey() ? '' : labelDay(dateKey(time)) + ' ') +
+    time.toTimeString().slice(0, 5) +
+    ' · ' +
+    reason
+  );
+}
+
+function paymentChecks() {
+  const { check, scan } = autoStatus;
+  const checks = {
+    checking: '已发出自检通知，等待系统送达…',
+    passed: '自检通过。已收到测试通知，未写入账本。支付应用的通知需单独核对。',
+    blocked: '慢慢富未获准发送测试通知。此权限只影响自检，不影响接收付款通知。',
+    timeout: '未收到自检通知。请检查系统通知使用权和后台限制。',
+    hidden: '收到了自检通知，但无法读取测试金额。',
+    disconnected: '通知服务已断开，请重新连接。',
+  };
+  const scans = {
+    checking: '检查中…',
+    found: autoError ? '已识别，等待写入账本。' : '已补记，请核对最近自动记录。',
+    duplicate: '已跳过重复通知，没有新增记录。',
+    empty: '未找到符合时间和来源条件的通知。已清除的通知无法补记。',
+    skipped: '收到所选应用的通知，但无法确认付款和金额。请手动补记。',
+    disconnected: '无法访问通知，请检查授权并重新连接。',
+  };
+  return `<section class="auto-diagnostics">
+    <div class="auto-buttons">
+      ${action('auto-check', svg('check') + '通知自检', 'small', check === 'checking' ? 'disabled' : '')}
+      ${action('auto-inspect', svg('receipt') + '检查并补记', 'small', scan === 'checking' ? 'disabled' : '')}
+    </div>
+    <div class="auto-hint" role="status">
+      <p>${checks[check] || '自检会发送一条测试通知，不记账。仅自检需要允许慢慢富发送通知。'}</p>
+      <p>${scans[scan] || '补记仅检查开启后、近 1 小时内仍在通知栏的付款。'}</p>
+    </div></section>`;
+}
+
 function openAutomatic(refresh = false) {
   if (!inbox) return;
   const scroll = refresh ? dialog.scrollTop : 0;
@@ -107,7 +159,7 @@ function openAutomatic(refresh = false) {
        ${icon}<span><b>${caption}</b>${desc ? '<small>' + desc + '</small>' : ''}</span><i></i>
      </button>`;
   const channel = (n, label, icon) =>
-    toggle(n, label, sources & n, `<span class="auto-brand brand-${n}">${icon}</span>`);
+    toggle(n, label, sources & n, `<span class="auto-brand brand-${n}">${icon}</span>`, paymentSignal(n));
   const wechat =
     '<svg viewBox="0 0 28 28"><path fill="white" d="M13 4C6 4 2 8 2 13c0 3 1 5 4 7l-1 4 5-2c8 2 15-2 15-9l-11 5-5-7 5 4 11-6C22 5 18 4 13 4"/></svg>';
   const [heading, explain] = !granted
@@ -116,7 +168,7 @@ function openAutomatic(refresh = false) {
       ? ['准备好记账了', '通知权限已就绪，打开下方开关即可开始。']
       : !connected
         ? ['等待系统连接', '系统暂未连接，检查通知使用权和后台运行设置。']
-        : ['正在自动记账', '付款成功后自动记为支出，不扣减攒钱余额。'];
+        : ['通知服务已连接', '仅识别带明确金额的付款成功通知。可在下方检查接收情况。'];
   const history = recent
     .map(
       (row) => `<button type="button" data-automatic-id="${escape(row.id)}">
@@ -141,6 +193,7 @@ function openAutomatic(refresh = false) {
       ${granted && enabled && !connected ? action('auto-reconnect', '重新连接', 'small') : ''}
       <h3>支付来源</h3>
       <section class="auto-block">${channel(1, '微信支付', wechat)}${channel(2, '支付宝', '支')}</section>
+      ${enabled && granted && connected ? paymentChecks() : ''}
       <h3>最近自动记录</h3>
       ${
         history

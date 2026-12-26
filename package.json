@@ -1,6 +1,6 @@
 {
   "name": "manmanfu",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "description": "慢慢富 · 离线攒钱和个人记账",
   "engines": { "node": ">=20" },
